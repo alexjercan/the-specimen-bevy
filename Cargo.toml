@@ -26,6 +26,7 @@ members = [
     "crates/flow",
     "crates/gameplay",
     "crates/halloween",
+    "crates/christmas",
     "crates/settings",
     "crates/stdio",
     "crates/ui",
@@ -62,6 +63,7 @@ game_assets = { path = "crates/assets" }
 game_audio = { path = "crates/audio" }
 game_settings = { path = "crates/settings" }
 game_halloween = { path = "crates/halloween" }
+game_christmas = { path = "crates/christmas" }
 gameplay = { path = "crates/gameplay" }
 debug = { path = "crates/debug" }
 stdio = { path = "crates/stdio" }
@@ -83,6 +85,7 @@ debug = 0
 debug = ["game_app/debug"]
 steam = ["game_app/steam"]
 halloween = ["game_app/halloween", "dep:game_halloween"]
+christmas = ["game_app/christmas", "dep:game_christmas"]
 tracy = ["bevy/trace_tracy"]
 trace-chrome = ["bevy/trace_chrome"]
 
@@ -95,6 +98,7 @@ game_frontend.workspace = true
 game_settings.workspace = true
 game_assets.workspace = true
 game_halloween = { workspace = true, optional = true }
+game_christmas = { workspace = true, optional = true }
 gameplay.workspace = true
 autopilot.workspace = true
 capture.workspace = true
@@ -106,6 +110,11 @@ name = "e2e"
 path = "tests/e2e/main.rs"
 harness = false
 
+
+[[example]]
+name = "christmas_gallery"
+path = "examples/christmas_gallery.rs"
+required-features = ["christmas"]
 
 [[example]]
 name = "facility_shots"

@@ -3198,6 +3198,7 @@ dependencies = [
  "game_achievements",
  "game_assets",
  "game_audio",
+ "game_christmas",
  "game_flow",
  "game_frontend",
  "game_halloween",
@@ -3225,6 +3226,18 @@ version = "0.5.0"
 dependencies = [
  "bevy",
  "rodio",
+]
+
+[[package]]
+name = "game_christmas"
+version = "0.5.0"
+dependencies = [
+ "bevy",
+ "bevy_asset_loader",
+ "game_assets",
+ "game_audio",
+ "gameplay",
+ "serde_json",
 ]
 
 [[package]]
@@ -5838,6 +5851,7 @@ dependencies = [
  "clap",
  "game_app",
  "game_assets",
+ "game_christmas",
  "game_flow",
  "game_frontend",
  "game_halloween",

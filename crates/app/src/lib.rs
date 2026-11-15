@@ -1,3 +1,6 @@
+#[cfg(all(feature = "halloween", feature = "christmas"))]
+compile_error!("halloween and christmas are separate seasonal builds; enable one");
+
 mod glue;
 mod playable;
 
@@ -206,6 +209,7 @@ impl AppBuilder {
                 gameplay::fuses::FuseViewPlugin,
                 gameplay::monster::MonsterViewPlugin,
                 gameplay::hiding::HidingSoundsPlugin,
+                gameplay::glass::GlassSoundsPlugin,
                 gameplay::ambience::AmbienceViewPlugin,
             ))
             .add_plugins((
@@ -221,6 +225,8 @@ impl AppBuilder {
             ));
             #[cfg(feature = "halloween")]
             app.add_plugins(game_halloween::HalloweenPlugin);
+            #[cfg(feature = "christmas")]
+            app.add_plugins(game_christmas::ChristmasPlugin);
             if let Some((path, profile)) = self.recording {
                 app.insert_resource(stdio::Recording(path))
                     .add_plugins(capture::CapturePlugin::new(profile, step.duration()));

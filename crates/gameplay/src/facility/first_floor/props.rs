@@ -728,6 +728,18 @@ pub(super) fn spawn_dressing(commands: &mut Commands) {
                 .with_scale(Vec3::splat(0.6)),
         ));
     }
+    for (x, z, yaw) in [
+        (-5.0, -9.0, 0.3),
+        (5.0, -6.5, -0.8),
+        (-5.0, 7.5, 1.9),
+        (-9.0, 17.5, -0.4),
+    ] {
+        commands.spawn(prop(
+            "floor_glass",
+            Module::FloorGlass,
+            Transform::from_xyz(x, 0.0, z).with_rotation(Quat::from_rotation_y(yaw)),
+        ));
+    }
     for (x, y, z, yaw, scale) in [(7.0, 0.9, -7.12, 0.0, 0.65), (13.0, 0.9, -0.37, 0.0, 0.7)] {
         commands.spawn(prop(
             "clutter_tools",

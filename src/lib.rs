@@ -2,6 +2,8 @@ pub use autopilot;
 pub use capture;
 pub use game_app;
 pub use game_assets;
+#[cfg(feature = "christmas")]
+pub use game_christmas;
 pub use game_flow;
 pub use game_frontend;
 #[cfg(feature = "halloween")]

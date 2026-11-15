@@ -2,8 +2,8 @@ use bevy::prelude::*;
 use game_assets::{GameAssetsState, SoundAssets};
 use gameplay::{
     ambience::AmbienceSounds, devices::DeviceSounds, facility::FacilitySounds, fuses::FuseSounds,
-    hiding::HidingSounds, interaction::InteractionSounds, monster::MonsterSounds,
-    player::PlayerSounds,
+    glass::GlassSounds, hiding::HidingSounds, interaction::InteractionSounds,
+    monster::MonsterSounds, player::PlayerSounds,
 };
 
 pub(crate) struct FeatureSoundsPlugin;
@@ -21,6 +21,7 @@ impl Plugin for FeatureSoundsPlugin {
                 fill_fuse_sounds,
                 fill_hiding_sounds,
                 fill_ambience_sounds,
+                fill_glass_sounds,
             ),
         );
     }
@@ -115,5 +116,11 @@ fn fill_ambience_sounds(assets: Res<SoundAssets>, mut commands: Commands) {
         cool_buzz: assets.cool_buzz.clone(),
         boiler_tick: assets.boiler_tick.clone(),
         faucet_burst: assets.faucet.clone(),
+    });
+}
+
+fn fill_glass_sounds(assets: Res<SoundAssets>, mut commands: Commands) {
+    commands.insert_resource(GlassSounds {
+        crunch: assets.glass_crunch.clone(),
     });
 }

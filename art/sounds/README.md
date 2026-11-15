@@ -17,6 +17,15 @@ fuse-pickup and panel-install clips were removed to avoid overlapping cues.
 synthesized ambience, including `generated/amb/pressure/low.wav`.
 `python3 scripts/render_selected_ambience.py` re-renders the selected
 Freesound edits from their retained low-quality previews.
+`python3 scripts/generate_christmas_sounds.py` makes the two synthesized
+Christmas candidates. Christmas source previews and their ledger are in
+`sources/freesound/christmas/`. They are review candidates for the
+`christmas_gallery` example. Three were approved.
+`scripts/promote-christmas-sounds.sh` encodes `small-bell-ding.wav` and
+`silent-night-detuned.wav` to `assets/sounds/christmas/` for the `christmas`
+feature. The martinimeniscus glass hit is the broken glass crunch in every
+build; `scripts/promote-glass-sound.sh` copies it to `assets/sounds/glass/`.
+The rest are not loaded by the game.
 `python3 scripts/build_sound_catalog.py` builds `art/sounds/catalog.html`.
 Yellow cards are catalog-only; other cards have runtime copies. ffmpeg is
 needed for rendering previews and drawing OGG waveforms. Selected monster

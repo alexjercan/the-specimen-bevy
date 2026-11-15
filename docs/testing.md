@@ -1,8 +1,9 @@
 # Testing
 
 `./tests.sh --smoke` is the fast loop. `./tests.sh --full` is what CI runs.
-It adds clippy, a second clippy and test run with
-`--features debug,halloween`, and the rendered e2e scenarios under `xvfb-run`.
+It adds clippy, clippy and test runs with `--features debug,halloween` and
+with `--features debug,christmas`, and the rendered e2e scenarios under
+`xvfb-run`.
 
 The rendered step sets `VK_ICD_FILENAMES` to `$BEVY_SOFTWARE_VK_ICD` when
 the caller did not set it. The dev shell (`flake.nix`) exports that path to

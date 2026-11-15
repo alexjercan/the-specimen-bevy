@@ -149,7 +149,7 @@ the tag:
 
 | Script | Purpose |
 | --- | --- |
-| `tests.sh [--smoke|--full]` | Format, comment and architecture checks, tests, build, bounded headless smoke. Full mode adds clippy, the `debug,halloween` clippy and test runs and the rendered e2e. |
+| `tests.sh [--smoke|--full]` | Format, comment and architecture checks, tests, build, bounded headless smoke. Full mode adds clippy, the `debug,halloween` and `debug,christmas` clippy and test runs and the rendered e2e. |
 | `scripts/check-comments.py` | Rejects comments without an allowed marker. |
 | `scripts/check-architecture.sh [gate...]` | Runs the architecture grep gates, all of them without arguments. |
 | `scripts/gen-licenses.sh` | Regenerates `credits/THIRD-PARTY-LICENSES.txt`. |

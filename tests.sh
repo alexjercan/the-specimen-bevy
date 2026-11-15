@@ -21,6 +21,8 @@ if [[ "$mode" == --full ]]; then
   cargo clippy --workspace --all-targets --locked -- -D warnings
   cargo clippy --workspace --all-targets --locked --features debug,halloween -- -D warnings
   cargo test --workspace --locked --features debug,halloween
+  cargo clippy --workspace --all-targets --locked --features debug,christmas -- -D warnings
+  cargo test --workspace --locked --features debug,christmas
   VK_ICD_FILENAMES="${VK_ICD_FILENAMES:-${BEVY_SOFTWARE_VK_ICD:-}}" xvfb-run -a cargo test --locked --test e2e -- --rendered
   VK_ICD_FILENAMES="${VK_ICD_FILENAMES:-${BEVY_SOFTWARE_VK_ICD:-}}" xvfb-run -a cargo test --locked --test e2e -- --credits
 fi

@@ -18,6 +18,12 @@ pub struct AmbientEmitter {
 #[derive(Resource, Default)]
 pub struct AmbientEmitters(pub Vec<AmbientEmitter>);
 
+#[derive(Component, Clone, Debug, PartialEq)]
+pub struct AmbientLoop {
+    pub handle: Handle<AudioSource>,
+    pub volume: f32,
+}
+
 #[derive(Resource, Default)]
 pub struct AmbienceActive(pub bool);
 
@@ -32,6 +38,7 @@ pub(super) fn update_ambience(
     paused: Res<AudioPaused>,
     volumes: Res<Volumes>,
     emitters: Res<AmbientEmitters>,
+    loops: Query<(Entity, &AmbientLoop)>,
     playing: Query<(Entity, &AmbientVoice)>,
     mut commands: Commands,
 ) {
@@ -41,12 +48,22 @@ pub(super) fn update_ambience(
         }
         return;
     }
+    let looped: Vec<AmbientEmitter> = loops
+        .iter()
+        .map(|(source, ambient)| AmbientEmitter {
+            source,
+            handle: ambient.handle.clone(),
+            volume: ambient.volume,
+            spatial: true,
+        })
+        .collect();
+    let sources: Vec<&AmbientEmitter> = emitters.0.iter().chain(&looped).collect();
     for (entity, voice) in &playing {
-        if !emitters.0.iter().any(|source| source.source == voice.0) {
+        if !sources.iter().any(|source| source.source == voice.0) {
             commands.entity(entity).despawn();
         }
     }
-    for source in &emitters.0 {
+    for source in sources {
         if playing.iter().any(|(_, voice)| voice.0 == source.source) {
             continue;
         }

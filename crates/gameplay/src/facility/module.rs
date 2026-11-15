@@ -64,6 +64,7 @@ pub enum Module {
     PottedPlant,
     TraceClawMarks,
     TraceDragMarks,
+    FloorGlass,
     FusePanel,
     FusePickup,
 }
@@ -131,6 +132,7 @@ impl Module {
         Self::PottedPlant,
         Self::TraceClawMarks,
         Self::TraceDragMarks,
+        Self::FloorGlass,
         Self::FusePanel,
         Self::FusePickup,
     ];

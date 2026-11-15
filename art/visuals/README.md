@@ -87,3 +87,22 @@ part of the game. See `sources/sketchfab/the_human_deer/SOURCE.md` and
 5. Test limited fog for depth and short sightlines. Avoid uniform fog and constant flicker; both flatten clues and can harm accessibility. Offer reduced-flash settings if using flashes or strobes.
 
 These are art-direction hypotheses, not fixed Bevy light or performance settings. Measure shadow-light cost on the target hardware. Prefer glTF/GLB exports when available, inspect material/normal-map conventions in-engine, and make a small playable lighting study before committing to a kit. Lighting is also a gameplay promise: an illuminated exit should be reachable, even if it is locked.
+
+## Christmas kit
+
+`scripts/generate-christmas.sh` runs `scripts/generate_christmas.py` in
+Blender and writes 24 project-authored GLBs and a manifest to
+`generated/christmas/`. The kit reuses the facility and Halloween helpers.
+All materials are plain colored shaders with no textures. Check the output
+with `python3 scripts/check_facility_modules.py art/visuals/generated/christmas`.
+
+All 24 models are approved. `scripts/promote-christmas-modules.sh` checks
+them and copies them to `assets/christmas/`; provenance is in
+`credits/ASSET-SOURCES.md`.
+
+`cargo run --example christmas_gallery --features christmas` shows each
+promoted model, the model on facility props, and plays each Christmas sound
+candidate. Space replays the sound. The gallery reads the sound candidates
+from `art/` through an `art://` asset source. The monster exhibit puts the
+Santa hat on the head joint with `game_christmas::SANTA_HAT_ON_HEAD`, as the
+game does.

@@ -33,6 +33,14 @@ commits are in `credits/ASSET-SOURCES.md`.
 
 Gristi, [snd_footsteps_metal_floor_inside.wav](https://freesound.org/people/gristi/sounds/562195/): the low-quality preview at `assets/sounds/monster/amb/metal-footsteps-gristi.ogg` is used for occasional monster presence. Ultra-Edward, [Crawling Through a Vent](https://freesound.org/people/Ultra-Edward/sounds/795872/): six edited step clips at `assets/sounds/monster/step/` derive from its preview. The pages display CC0; preview terms and uploader rights have not been independently verified. Jofae, [Growl and Roar](https://freesound.org/people/Jofae/sounds/366837/): detection and attack edits are retained at `assets/sounds/monster/detected/` and `assets/sounds/monster/attack/`. under_the_hood, [Real heartbeat sound fastest](https://freesound.org/people/under_the_hood/sounds/455440/): an edited loop is at `assets/sounds/monster/chase/`. These three cues are loaded but not played by patrol. All four source pages display CC0; preview terms and uploader rights have not been independently verified. Source hashes and edit details are in `art/sounds/sources/freesound/monster/README.md`.
 
+## Broken glass crunch
+
+martinimeniscus, [Glass hit](https://freesound.org/people/martinimeniscus/sounds/164462/),
+Freesound item labeled [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The low-quality preview ships unchanged at
+`assets/sounds/glass/glass-hit-martinimeniscus.ogg`. Source-page licensing and authorship have not been
+independently verified.
+
 ## Recorded footsteps
 
 GboxMikeFozzy, [Footsteps](https://opengameart.org/content/footsteps-0),

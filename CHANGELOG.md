@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Broken glass
+
+- Add broken glass on the floor in the west hall, east hall, west wing and rear hall. Stepping on it plays a glass crunch. It plays once per step on; walk at least 1.2 m away and it can crunch again. The monster does not react to it. The `floor_glass` model is a new generated facility module.
+
+### Christmas theme (opt-in)
+
+- Add the `christmas` Cargo feature. Potted plants become small lit Christmas trees, and facility and main menu props get presents, snow globes, advent wreaths, bauble bowls, gingerbread, bells, stockings, a wreath, tinsel, string lights and mistletoe. A tall lit tree stands in the main menu scene. Fuses alternate between a candy cane and a peppermint model with the same blade terminals. The monster wears a Santa hat. Gameplay, collision and monster behavior are unchanged.
+- In Christmas builds, the main menu plays a Silent Night music box. Snow globes loop it quietly in the level. Bells ring now and then while the player is near them. Shattered baubles in the halls crunch like the broken glass.
+- Add `christmas_gallery`, an orbiting gallery of the Christmas models and the candidate sounds.
+- Add `game_audio::AmbientLoop`, a component that keeps a looping spatial voice on its entity while ambience is active.
+
+### Tooling
+
+- The dev shell runs the toolchain `cargo` directly. Remove the wrapper that took a shared build lock and a memory-capped systemd scope; keep `CARGO_BUILD_JOBS=2` and sccache.
+
 ## [0.5.0] - 2026-10-29
 
 ### Compatibility and fixes

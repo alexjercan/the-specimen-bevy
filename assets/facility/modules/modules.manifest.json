@@ -1,6 +1,6 @@
 {
   "generator": "scripts/generate_facility.py",
-  "blender": "5.2.0 LTS",
+  "blender": "5.2.2 LTS",
   "units": "1 unit = 1 meter (scene.unit_settings.scale_length = 1.0)",
   "axes": "glTF +Y up. The front of each module faces -Z. bevy = (x, z, -y) from Blender",
   "grid": {
@@ -48,7 +48,7 @@
           1.25
         ]
       },
-      "glb_sha256": "44185443cec30f839b613259888d44b103c2899c38328d04374432d04a6471ce",
+      "glb_sha256": "0ca4583ce2b7935a856dab346fb1afc60da249383df068f04be37687e1dad55b",
       "glb_bytes": 389396
     },
     "floor_tile_marked": {
@@ -73,7 +73,7 @@
           1.25
         ]
       },
-      "glb_sha256": "2a6250ee3d9c7a7e019191bbceeb93776f5386e2c3857327f7ec31bcf490fe39",
+      "glb_sha256": "513fa1b65dc2b99936816b55f8441f2d6142fbbd86bf262b2ecc6bdb3baceb3f",
       "glb_bytes": 392884
     },
     "ceiling_tile": {
@@ -98,7 +98,7 @@
           1.25
         ]
       },
-      "glb_sha256": "99ff800e0a3a159987c4e1fe05af7fc958b6c7d9432f3ff4a8b93b2d7844af51",
+      "glb_sha256": "a938314e7d1d04e9dcb7eac299d3d61316271fca6b956251668658b130fc47cb",
       "glb_bytes": 9640
     },
     "wall": {
@@ -124,7 +124,7 @@
           0.125
         ]
       },
-      "glb_sha256": "7958e57c01284d32c68bf391d193e37106ec43fdf851931f29ac6153f8c557c1",
+      "glb_sha256": "bacefb0c128eeb1ef1cfd50ee66e4ffdb4feea5cd737d7cc0cf96fe1507cbf63",
       "glb_bytes": 403552
     },
     "wall_conduit": {
@@ -151,7 +151,7 @@
           0.125
         ]
       },
-      "glb_sha256": "9b967d5b52b78238dcfd0cbb531f572febb9b1d61b56c3540b55890a0b3bbb15",
+      "glb_sha256": "385769f4c6076e4b4267826c284b8034cc8c8fe098ce441bf1859036f26f4228",
       "glb_bytes": 413408
     },
     "wall_doorway": {
@@ -179,7 +179,7 @@
           0.139
         ]
       },
-      "glb_sha256": "b5afbd7dde44d7ee839c276618d122662262ab3bbb8068061be7fcd35f951efb",
+      "glb_sha256": "cdf09961c219ce2508bb6bdf85391e20941da2eafe92bdca59b2d1fe2b8c2940",
       "glb_bytes": 446104
     },
     "door_panel": {
@@ -206,7 +206,7 @@
           0.065
         ]
       },
-      "glb_sha256": "a850cb2c41c1abf55e4c4082d59dd1186b87c678007339581aec0ac96aa858cf",
+      "glb_sha256": "c7ec4159d838c007e191ec40167ef9b6bf1f62dde90a35ed6447633975c1fad6",
       "glb_bytes": 14096
     },
     "wall_post": {
@@ -231,7 +231,7 @@
           0.19
         ]
       },
-      "glb_sha256": "8aec32b7177de02806a4c834d1dfc8b85aa175665d882f05ff26f5be32dcce36",
+      "glb_sha256": "c0e0558ef9b0d4d17cefba8fb289b45efe26072df1f9b6f45de47ae13d8a8928",
       "glb_bytes": 8456
     },
     "ceiling_light_cool": {
@@ -266,7 +266,7 @@
         0.88,
         1.0
       ],
-      "glb_sha256": "c82c5d514208a25649d95b17d5c03dc19084b1ddc33e7120eeeddcc5af0551f3",
+      "glb_sha256": "a123dd0fe1c201a86940b6e4225a2ce5ccd14bd04044540fe5c4931c2bc4eab2",
       "glb_bytes": 12236
     },
     "ceiling_light_dead": {
@@ -297,7 +297,7 @@
         0.0
       ],
       "light_color_linear": null,
-      "glb_sha256": "9d5c5e69688f77b80626b532a2bb3406f948636f3560eb20a4af07212f232d36",
+      "glb_sha256": "afd5c180eb878e62a8a5214ec53030a0eff4f2e02f497fa84ad2143f4cef73be",
       "glb_bytes": 12068
     },
     "ceiling_light_amber": {
@@ -332,7 +332,7 @@
         0.58,
         0.2
       ],
-      "glb_sha256": "3d9b2b0057da9f6fd88e074d90d24e694f9293c46c5950441c8ddad9f195f3dc",
+      "glb_sha256": "080211e02fcf927525c6a1dc8757e0ec166dbefd60214a9c5cf341005a35a7f7",
       "glb_bytes": 12240
     },
     "wall_lamp_red": {
@@ -367,7 +367,7 @@
         0.06,
         0.03
       ],
-      "glb_sha256": "9bf8fd323420a440856720c4f4ac5893cad58e82809fae4630c8a3e38200464b",
+      "glb_sha256": "3616857336f7081f6a730b3b6da20d3a58bda7b0205bb9e3a50a2950295bce67",
       "glb_bytes": 18532
     },
     "exit_sign": {
@@ -403,7 +403,7 @@
         1.0,
         0.35
       ],
-      "glb_sha256": "56a451577dbf61ed536cf6e485df93a787453aca0b578e7b04a2268d0b9b30fd",
+      "glb_sha256": "6d5b0ccfc6b69759f04c98a8b9fbd79448d4b28cf3e4e1dcd4f59c32c30bc7a4",
       "glb_bytes": 13208
     },
     "wall_vent": {
@@ -429,7 +429,7 @@
           0.0
         ]
       },
-      "glb_sha256": "f66dd5b39aaca24c63ed8bb2f7058eede0f9999d1753b6a8741ba951d7c76ef4",
+      "glb_sha256": "89bf357b32060c316e7f2954e2aca29faac15b6bbfb15d853ab27ad85ae377d1",
       "glb_bytes": 30320
     },
     "fuse_panel": {
@@ -456,7 +456,7 @@
           0.0
         ]
       },
-      "glb_sha256": "425027a46c8d3af65c57a14dfeaea1cd7d513e382bee5e9c19878e1803022996",
+      "glb_sha256": "f64709d36764db905905d43bba605a54829a3d5cc7061510ca0a0c8afce22fbf",
       "glb_bytes": 170680
     },
     "fuse_pickup": {
@@ -483,7 +483,7 @@
           0.03
         ]
       },
-      "glb_sha256": "19bcaae6351524008b799fb1032a6d0a09f40e75e370d844166b664d84715a95",
+      "glb_sha256": "6a11c6c2f864468454582c85db7ffbe3d1ae9c4671da53a6fa98d7ae6818582e",
       "glb_bytes": 37416
     },
     "storage_crate": {
@@ -509,7 +509,7 @@
           0.41
         ]
       },
-      "glb_sha256": "fb0f713042f9a101fa0c67231d35779f64eeb98f722311a77f69901f1655002d",
+      "glb_sha256": "26e86da1db304242b3535f7913a13421a654552f084f3900a55bc9fb3cc655da",
       "glb_bytes": 14440
     },
     "steel_drum": {
@@ -535,7 +535,7 @@
           0.3
         ]
       },
-      "glb_sha256": "07d6f1200adf6feed13bb618b3e9469f0d95460f0ac1f84a1fa3213684e3b640",
+      "glb_sha256": "e9d07fd7d2fbf3aa235f0c1c6d5414adacadd97ae94dd4c0ff2fc0dfed6b1da2",
       "glb_bytes": 24924
     },
     "shelf_unit": {
@@ -563,7 +563,7 @@
           0.275
         ]
       },
-      "glb_sha256": "6c6fafc6b3bfe3093513a73686a0e219aef023f47a48f274ec4286e5d7144678",
+      "glb_sha256": "14b4bfc3d320ba8b622a252b79df72ec4f0f4c624b4165afedec03a79b4fbd32",
       "glb_bytes": 73808
     },
     "shelf_unit_alt": {
@@ -591,7 +591,7 @@
           0.275
         ]
       },
-      "glb_sha256": "dbf9c7bef5178187dba0d2757146a899cad8e6e13fe3edbded784c8ee3d12564",
+      "glb_sha256": "50bc2b7ae9ffa5467fc8dadc2da5c469415d49062170418be7e1e1e034f8218f",
       "glb_bytes": 73828
     },
     "workbench": {
@@ -620,7 +620,7 @@
           0.35
         ]
       },
-      "glb_sha256": "85d6f4906a4cf7b28b27de3f6bbbc03c31992f225cccf8a9a696375bf969e98b",
+      "glb_sha256": "ee621e7c7eefbef732db268d372b63b11b4913bdbce17122c961471f3e89c7e6",
       "glb_bytes": 54584
     },
     "route_line_orange": {
@@ -645,7 +645,7 @@
         ]
       },
       "walkable": true,
-      "glb_sha256": "4d129630f5113b52ea27fd38174a2c4a09ca85087aa624fa0c5c9cec5486ab72",
+      "glb_sha256": "f6d9a1d5328548085c5aed02a1c998be9015efa4222ae80455ff3d3fdc46b3ee",
       "glb_bytes": 2596
     },
     "route_line_blue": {
@@ -670,7 +670,7 @@
         ]
       },
       "walkable": true,
-      "glb_sha256": "543ea6d1f350c2db8df6f94279effba3bb0135bb577006f0ccb66385a16f99ec",
+      "glb_sha256": "d4046af9a5e3dad38f23408a3a03a10b48b881b05d2adf53d0d03d9e3d842c3c",
       "glb_bytes": 2564
     },
     "route_line_green": {
@@ -695,7 +695,7 @@
         ]
       },
       "walkable": true,
-      "glb_sha256": "899e1b51c5e27b97ec1e2ab177a8bbfafdceb3ff0b513da45eb62fb48cde393b",
+      "glb_sha256": "f66bccc8bd2735ee6beb5c1b3422cf48172daf285227a26b4899abd29eed18fa",
       "glb_bytes": 2624
     },
     "sign_label_boiler_room": {
@@ -723,7 +723,7 @@
       },
       "text": "BOILER ROOM",
       "text_cap_m": 0.112,
-      "glb_sha256": "968fba862736cd23d254f5d50263a0bec75a1fb3ce7e20688020e4d8c41edcca",
+      "glb_sha256": "aca495629af92930d5c9da0c9ebd61279317632fbffb11ff31bf9b10fd163f45",
       "glb_bytes": 138024
     },
     "sign_label_storage": {
@@ -751,7 +751,7 @@
       },
       "text": "STORAGE",
       "text_cap_m": 0.112,
-      "glb_sha256": "8a0e00f7c9708a3372a6e00b009a6659e7270dc1776c86c15e851e8533863018",
+      "glb_sha256": "c8aa6f9d6615799fa8eac4ecec093293998403fae29bdac0c7a50f8a03f0d1e0",
       "glb_bytes": 87796
     },
     "sign_label_maintenance": {
@@ -779,7 +779,7 @@
       },
       "text": "MAINTENANCE",
       "text_cap_m": 0.112,
-      "glb_sha256": "def4cb6aaa001e29f9a3e9c83bce1c67f4bfaf16e921d25ccd3795b70ff03eaa",
+      "glb_sha256": "969d75575969b729e258726bffdee9b4be13bf93c2eb61d6660b916ceac42290",
       "glb_bytes": 156352
     },
     "sign_label_utility": {
@@ -807,7 +807,7 @@
       },
       "text": "UTILITY",
       "text_cap_m": 0.112,
-      "glb_sha256": "dec94ac9acaac970f55ace90f0b576ffdd0403f84a15fbd5e981e444b39f04f4",
+      "glb_sha256": "1ffc470354a7a661b1f1fba1654c4b66782b84c1330762d8e3f4d6f580403910",
       "glb_bytes": 76780
     },
     "sign_label_office": {
@@ -835,7 +835,7 @@
       },
       "text": "OFFICE",
       "text_cap_m": 0.112,
-      "glb_sha256": "6b63024823d9995abe440d8d5209c7a612762e2b4150e1e40c3b69a34518672b",
+      "glb_sha256": "43d8bd0889bec595b4729f330547aa830e55a1bfcdec1ace8598981912c492a8",
       "glb_bytes": 63312
     },
     "sign_label_lab": {
@@ -863,7 +863,7 @@
       },
       "text": "LAB",
       "text_cap_m": 0.112,
-      "glb_sha256": "b0cee87fe32164eb51a92bad60aa17c6ebb99a0c5ac555dfd69ad2a67567427f",
+      "glb_sha256": "f905be74281824f337cdcca25bb90653f5026e4e45e2e8bd3476472b6bd439da",
       "glb_bytes": 42496
     },
     "sign_label_security": {
@@ -891,7 +891,7 @@
       },
       "text": "SECURITY",
       "text_cap_m": 0.112,
-      "glb_sha256": "63b77ae2e762bc38e50e6b117d0476b621bdafccea0ffc618bd64c2348e5f631",
+      "glb_sha256": "69b14e3358eb9f1c0fea81c273ac0aa5abf41125e055739f51a2655ae2ca4153",
       "glb_bytes": 91472
     },
     "sign_label_prep": {
@@ -919,7 +919,7 @@
       },
       "text": "PREP",
       "text_cap_m": 0.112,
-      "glb_sha256": "a089bf4450e53972a1a3baa3a7322bbdb3356d23765256640e8d67fd026830a8",
+      "glb_sha256": "171a81efad5c7ccad6fc7c1669330a20cdd51d5265ad7392dd788ab11fb79fb1",
       "glb_bytes": 51064
     },
     "sign_label_exit": {
@@ -946,7 +946,7 @@
       },
       "text": "EXIT",
       "text_cap_m": 0.112,
-      "glb_sha256": "49a352ecc6a11f9e0e00d93382e3704f0b04eca3b51787affa4dcc1bd10029a2",
+      "glb_sha256": "d6669498e28569fe5e551ff07320fb3457546aafe58b190dec534fbf9c1f7a5a",
       "glb_bytes": 45404
     },
     "sign_arrow": {
@@ -972,7 +972,7 @@
         ]
       },
       "points": "+X",
-      "glb_sha256": "b5ad0489eb5841d24abf37621c6d3ab21cb2461b7eb292a4632971916a4d88b7",
+      "glb_sha256": "38fa39ea1b0732cda0e95aed31966c9891ef45640bc7db0277f3de18727c3d63",
       "glb_bytes": 12252
     },
     "sign_hanger": {
@@ -997,7 +997,7 @@
           0.015
         ]
       },
-      "glb_sha256": "5cb7359cb39cd1b8607d7f54c2d58f97d828be8c01ab66583386197a492b5af9",
+      "glb_sha256": "9e2b5304dc0223854fc47d171c78c42c934013af1221d546b95c2e7ac06c0377",
       "glb_bytes": 11692
     },
     "boiler_unit": {
@@ -1034,7 +1034,7 @@
         0.35,
         0.08
       ],
-      "glb_sha256": "ddfe1663821df765a710dfff5f0324b75589b67c41dffaf8f0147920919d567e",
+      "glb_sha256": "03e35028d3038d648eb3cd4903f1b51c58d0055af2a584966118ee4828ae33a0",
       "glb_bytes": 70000
     },
     "pipe_manifold": {
@@ -1059,7 +1059,7 @@
           0.0
         ]
       },
-      "glb_sha256": "c737b3850d1a1451f16c1575a2b70b87041a6ba04541e91ce4515fe985b16c18",
+      "glb_sha256": "fa9a7a48488999744f2549693bedcf5c7b4fc3f2c14e1bf9c01967ca9ba83c96",
       "glb_bytes": 78520
     },
     "tool_pegboard": {
@@ -1086,7 +1086,7 @@
           0.0
         ]
       },
-      "glb_sha256": "efbcc4942fd5ea9a349ee7ad50a20711c0f231c43cd4735af42b9b77a6422d52",
+      "glb_sha256": "88c6fe5b63006f8e0ae473bd603fdc476960c6e9505019da9dde49dae0cf58e5",
       "glb_bytes": 24100
     },
     "shelf_unit_low": {
@@ -1112,7 +1112,7 @@
           0.245
         ]
       },
-      "glb_sha256": "7b2c083197e9e48449c9cc3db31e2ad8d9e047a1dd90057cc0d6a93f4de5db2b",
+      "glb_sha256": "3500092fbd03fb997f40f8b3e25f996ab5b19feda88d4419b8212cc3d47e2fd9",
       "glb_bytes": 47332
     },
     "shelf_unit_bins": {
@@ -1138,7 +1138,7 @@
           0.275
         ]
       },
-      "glb_sha256": "287ef4575ec655f093da8aa25c81a1cd65f5ab8acf6e48d5499579ba4a6af9f5",
+      "glb_sha256": "cd0dc9d511d4cbecb1611d8f2b2d17cdd718987dabdb109fc4a8aca20fa2526e",
       "glb_bytes": 76684
     },
     "concept_table": {
@@ -1177,7 +1177,7 @@
           0.38
         ]
       },
-      "glb_sha256": "003e25edbbcb2caf9e1f08ae43397f601fe6c17fe1c75e626c3eb8fad5bac5b4",
+      "glb_sha256": "89e71b007ae50d54c9a72a3b410d9f13b20ed50172f524e3b7d65bc3316bd416",
       "glb_bytes": 29040
     },
     "concept_locker": {
@@ -1205,7 +1205,7 @@
         ]
       },
       "concept": "Visual concept only: a locker interior dark enough to suggest something could be hidden inside. No hiding, collision, or interaction.",
-      "glb_sha256": "6e6aec01d62734257a1e407b6f26542a36105773318117b5266843aa583464cb",
+      "glb_sha256": "7e4605195e688a6cf65c892d8675ee915b2f87c126c44cd20f17e1e032cdad9c",
       "glb_bytes": 67072
     },
     "concept_crawl_vent": {
@@ -1241,7 +1241,7 @@
           0.25
         ]
       },
-      "glb_sha256": "7fe9f66f5945ebe1ea17a4b47df8c27461af13af323e098967425efdec985c69",
+      "glb_sha256": "54d606510802f54c978f06b5eca8a65758a8a8a0d9e1939525e703806d560bc2",
       "glb_bytes": 27968
     },
     "vent_grille": {
@@ -1269,7 +1269,7 @@
         ]
       },
       "concept": "Visual concept only: a removed vent grille lying on the floor, suggesting an opening nearby. No hiding, collision, or interaction.",
-      "glb_sha256": "57bab23d756f2cdfe8c9154b379144ef367618ddaf0586b632af4649d1f9f8e7",
+      "glb_sha256": "ca8d958f058b5d91c86166334043d9786cf027c5b48fce28181db680bfc82d48",
       "glb_bytes": 40192
     },
     "concept_containment_tank": {
@@ -1310,7 +1310,7 @@
           -0.3
         ]
       },
-      "glb_sha256": "876a39984ca1ec515b19042109378f0c51fdf5f149a7d45a725d3e1c57426d28",
+      "glb_sha256": "5107b799bc37ab24183088444df2bb434154491cdb329d836a780dc50d74e910",
       "glb_bytes": 139476
     },
     "lab_console": {
@@ -1338,7 +1338,7 @@
           0.35
         ]
       },
-      "glb_sha256": "8bcf9e1e0b4fe33df9ff8dc50301968e6cd4aa3925a72f47f01abee9a58f3a2f",
+      "glb_sha256": "b5fbe7dca0c2770081f592ed6e89ca61cd173766be28895aa0a6fad35b802e7e",
       "glb_bytes": 41720
     },
     "work_island": {
@@ -1365,7 +1365,7 @@
           0.4529
         ]
       },
-      "glb_sha256": "46d258b2730110fbc7f8a9f412551dd20395789e23871c3f7e9f186eceb145e6",
+      "glb_sha256": "76656365a2cdf9cb2b12b6ced8756b2edb7f6432f87a92b5e8c33ae96675bc4c",
       "glb_bytes": 35012
     },
     "clutter_papers": {
@@ -1392,7 +1392,7 @@
         ]
       },
       "walkable": true,
-      "glb_sha256": "0389790c5ff0762291492b39542444f5d8d1029fc4848ecb2c068382854d4b62",
+      "glb_sha256": "d6d7945bed2734c18b95543d3df82661fc5b29c8ca052c8c6a3ea9e5290201a6",
       "glb_bytes": 19404
     },
     "clutter_tools": {
@@ -1420,7 +1420,7 @@
           0.303
         ]
       },
-      "glb_sha256": "f509d7bfbfc69b5c5461030692bbe86d810ac2af8e1af59ceac897f307aaea4c",
+      "glb_sha256": "cc59232e7985eb5dbe94df054fb3eff170e2102bed959bde4960ef1ac7d79efa",
       "glb_bytes": 49348
     },
     "chair_tipped": {
@@ -1446,7 +1446,7 @@
           0.3981
         ]
       },
-      "glb_sha256": "57a9a2995b494f849bfa5b3b3a3948b10a8ec969e2b21ec089a74b960ab0e2c7",
+      "glb_sha256": "92a91d016d39b16dd8dbc924753359ace01d060911cee33c9de8bb8046488c3f",
       "glb_bytes": 27736
     },
     "potted_plant": {
@@ -1474,7 +1474,7 @@
           0.315
         ]
       },
-      "glb_sha256": "dc9546bb32ff675d9fddeccf31117bf7bf4b91c44924c46b9c7218bd1fccc62f",
+      "glb_sha256": "d7c2e2e89386b20533e50d5a10dea25fd7a7fac3c273d7c7a652645631512f0a",
       "glb_bytes": 39324
     },
     "file_cabinet": {
@@ -1500,7 +1500,7 @@
           0.245
         ]
       },
-      "glb_sha256": "47eb5a731a40d14c780134631ac3b1bd243a573dd2bb5e9b2778ae205b4b697f",
+      "glb_sha256": "eaf0a0d8f436d0aa26badc68491660f0ab2692e9aa7ee82ea4d3806b79cf8c5e",
       "glb_bytes": 36464
     },
     "file_cabinet_open": {
@@ -1527,7 +1527,7 @@
           0.245
         ]
       },
-      "glb_sha256": "f2ed740d454661cce298ef676a7be32c5f311612e2a97750e7f9ac5c8375dfcf",
+      "glb_sha256": "9592c549289bdb71b04b13be03e1459c9645832f2c99e9bb2403614ab1e1f558",
       "glb_bytes": 49768
     },
     "storage_crate_open": {
@@ -1554,7 +1554,7 @@
           0.7925
         ]
       },
-      "glb_sha256": "d6b74ddcb508c72f786ba785aa2d58163565df47d1c6c1a94ab1746bc234078e",
+      "glb_sha256": "66496a89e8e0451c939b6e00325c7c220ef3ff5b0d6e5099d06f6c942e734626",
       "glb_bytes": 36568
     },
     "shelf_bin_contents": {
@@ -1579,7 +1579,7 @@
           0.1
         ]
       },
-      "glb_sha256": "d7ef9bd7c9554b60892ef09b39a05c6ba260fba09bb4f8ff852aa469669a4214",
+      "glb_sha256": "42902ebce96814b4beb1d65f15455fa6f7d2d15421c3ce2b24fb4bf7367f877f",
       "glb_bytes": 12748
     },
     "toolbox": {
@@ -1605,7 +1605,7 @@
           0.12
         ]
       },
-      "glb_sha256": "682616df80c25c6747151cd6d389debd2c03bb229edc07a36fc476e7694b7c20",
+      "glb_sha256": "06a4846fb6903541456381d7d9e3b33290ca0e77f7eb376cfbc1fdceefcd0ab9",
       "glb_bytes": 18120
     },
     "drum_spilled": {
@@ -1631,7 +1631,7 @@
           0.35
         ]
       },
-      "glb_sha256": "9e41344a8dcf8b880a3322609bfe6fbd3b724eadaa473e780ab65643daf79720",
+      "glb_sha256": "24cd2c294b28cc29e0dd3f580fb098a9ffb008a1645543b74fd214d4da3eaaed",
       "glb_bytes": 30004
     },
     "trace_claw_marks": {
@@ -1656,7 +1656,7 @@
           0.0
         ]
       },
-      "glb_sha256": "28a3f35ed3d42c210a08ebe3b4af0bd523cbe98fe42a08ff518624afbfb79617",
+      "glb_sha256": "7dd1d186ac3babe93ae52579d878d384df1988ab8ac054d4fbb97e1b5e86ba44",
       "glb_bytes": 395464
     },
     "trace_drag_marks": {
@@ -1681,8 +1681,34 @@
         ]
       },
       "walkable": true,
-      "glb_sha256": "088a27d3cf24899618dc2ddd5e7ba73286f8ec8d43257dc7513b67eaf68f6657",
+      "glb_sha256": "ddbf2823095db779f3071b0c0e5db904b4df0af66e19d437e65da55b28c19d53",
       "glb_bytes": 23404
+    },
+    "floor_glass": {
+      "file": "floor_glass.glb",
+      "category": "decoration",
+      "snap": "floor",
+      "triangles": 304,
+      "materials": [
+        "glass_lab",
+        "glass_edge"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.3952,
+          0.0,
+          -0.3348
+        ],
+        "max": [
+          0.4034,
+          0.026,
+          0.2981
+        ]
+      },
+      "walkable": true,
+      "glb_sha256": "4819a04a4057e8613539ba7a61cc4812edbd230c59d66535dc8f1da43d2df7d4",
+      "glb_bytes": 32444
     }
   }
 }

@@ -1,6 +1,6 @@
 mod ambience;
 
-pub use ambience::{AmbienceActive, AmbientEmitter, AmbientEmitters, AmbientUpdate};
+pub use ambience::{AmbienceActive, AmbientEmitter, AmbientEmitters, AmbientLoop, AmbientUpdate};
 
 use bevy::{
     audio::{

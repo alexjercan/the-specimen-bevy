@@ -16,13 +16,13 @@ app          AppBuilder, Frontend, FrameStep, impl Playable, glue/
   +-- flow       flow states: CoreState, GameState, PauseState
   +-- audio      bus: PlaySound { handle, bus, placement }, ambience, pause, per-bus volume
   +-- ui         generic widgets
-  +-- assets     bevy_asset_loader collections (halloween has its own)
+  +-- assets     bevy_asset_loader collections (halloween and christmas have their own)
   +-- settings   persisted settings resource
   +-- achievements
   +-- stdio      generic protocol behind trait Playable
   +-- capture    screenshots and video
   +-- autopilot  scripted input for examples and e2e tests
-  +-- halloween, debug   compile-time decorators
+  +-- halloween, christmas, debug   compile-time decorators
 ```
 
 Allowed edges. This is the complete list of first-party `[dependencies]`;
@@ -39,11 +39,16 @@ crates not named on the left depend on bevy and third-party crates only
 - `achievements` -> `gameplay` (and `steamworks` behind `steam`).
 - `debug` -> `gameplay`.
 - `halloween` -> `assets`, `gameplay`. It owns its own asset collection.
+- `christmas` -> `assets`, `audio`, `gameplay`. It owns its own asset
+  collection, including its three sounds. `audio` is for `PlaySound` and
+  `AmbientLoop`. `app` refuses to compile with both `halloween` and
+  `christmas`: they are separate seasonal builds.
 - `stdio` -> `capture`.
 - `capture` -> `audio`, to log the `Bus` of each voice.
 - `app` -> everything above. Nothing depends on `app`.
 - The root crate -> `app`, `flow`, `frontend`, `settings`, `assets`,
-  `gameplay`, `autopilot`, `capture`, and `halloween` behind its feature.
+  `gameplay`, `autopilot`, `capture`, and `halloween` and `christmas` behind
+  their features.
   It re-exports them for the binary, examples and e2e tests.
 - `flow` depends on bevy only. `app` inits the states; `app` and `frontend`
   read them. `gameplay` never reads them. The states have their own crate
@@ -57,7 +62,7 @@ crates not named on the left depend on bevy and third-party crates only
 
 `crates/gameplay/src/` holds one directory per feature: `player`, `monster`,
 `facility`, `devices`, `hiding`, `fuses`, `interaction`, `ambience`,
-`presets`, `achievements`. Feature axis, not functionality axis.
+`glass`, `presets`, `achievements`. Feature axis, not functionality axis.
 
 Each feature has:
 
@@ -100,8 +105,9 @@ The main menu background scene (`facility::build_main_menu_background`)
 stays in `gameplay` although only the windowed menu spawns it. The facility
 power tagger reads its `MenuBackground` marker so menu props never get
 `MainsPowered`, the scene is built from the private level builders (`room`,
-`passage`, `prop`), and the gameplay and halloween tests build it. Moving it
-to `frontend` would need `gameplay` and `halloween` to depend on `frontend`,
+`passage`, `prop`), and the gameplay, halloween and christmas tests build it.
+Moving it to `frontend` would need `gameplay` and the decorators to depend on
+`frontend`,
 which the edge list forbids. `frontend` adds the cameras and the accent light
 around it.
 
@@ -128,10 +134,14 @@ scale, curve }` gives the per-cue gain by distance. `Volumes { master,
 world, ui, music }` scales each bus and `AudioPaused` pauses the world bus
 only. Ambience is data: `AmbientEmitters` lists `AmbientEmitter { source,
 handle, volume, spatial }` and the bus keeps one looping voice per source
-while `AmbienceActive` is true. Menus hold their cue handles in
+while `AmbienceActive` is true. An `AmbientLoop { handle, volume }` component
+adds one more spatial source on its own entity, so a decorator can loop a
+sound without writing `AmbientEmitters`, which gameplay owns. Menus hold their cue handles in
 `MenuSounds`, filled by glue; `MenuSounds.ambient` is the main menu loop,
 started and stopped by `frontend::menu::music` only while
-`GameState::MainMenu` is active. That system orders itself before
+`GameState::MainMenu` is active. In `christmas` builds the sound glue
+replaces `MenuSounds.ambient` with the Silent Night music box after the
+normal fill. That system orders itself before
 `game_audio::PlaySoundsSet` so a loop cue written on the same frame
 `MainMenu` is exited is already spawned, and so despawned, before the next
 frame's `OnExit` runs; otherwise the voice would leak past the state

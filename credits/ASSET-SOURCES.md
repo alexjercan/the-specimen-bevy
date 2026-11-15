@@ -71,6 +71,48 @@ manifest records each GLB hash. Regenerate source files with
 `scripts/generate-halloween.sh` before promoting a revised kit. All materials
 are plain colored Principled BSDF shaders with no embedded textures.
 
+## Christmas decoration kit
+
+The 24 GLBs and manifest under `assets/christmas/` are copies of the
+project-authored generator output under `art/visuals/generated/christmas/`.
+`scripts/generate-christmas.sh` runs `scripts/generate_christmas.py` in
+Blender. `scripts/promote-christmas-modules.sh` checks and copies the files.
+The manifest records each GLB hash. All materials are plain colored
+Principled BSDF shaders with no embedded textures. Only the `christmas`
+feature loads them.
+
+## Broken glass crunch
+
+`assets/sounds/glass/glass-hit-martinimeniscus.ogg` is an unchanged copy of
+the Freesound low-quality preview of "Glass hit" by martinimeniscus,
+https://freesound.org/people/martinimeniscus/sounds/164462/ . The item page
+displays CC0 1.0; authorship and recording rights are not independently
+verified. SHA-256
+`282db0a7368e76ceb5ec1213eb5c2598d0a10285d0a3ba10deb1498faebdade2`, the same
+as the source in `art/sounds/sources/freesound/christmas/ornament/`.
+`scripts/promote-glass-sound.sh` checks the hash and copies it. The download
+record is in `art/sounds/sources/freesound/christmas/README.md`. The
+`gameplay::glass` feature plays it when the player steps on broken glass, in
+every build.
+
+## Christmas sounds
+
+The two files under `assets/sounds/christmas/` come from
+`scripts/promote-christmas-sounds.sh`. Only the `christmas` feature loads
+them.
+
+- `bell-ding.ogg`: project-authored synthesis.
+  `scripts/generate_christmas_sounds.py` renders
+  `art/sounds/generated/candidates/christmas/hand-bell/small-bell-ding.wav`;
+  the promote script encodes it to Vorbis with `ffmpeg` (SHA-256
+  `a1a2dbb5b1bacef5526eb039868b0e1123f00472961580caad0d50041f7a0a5f`).
+- `silent-night.ogg`: project-authored synthesis of the melody of "Silent
+  Night" (Franz Xaver Gruber, 1818, public domain) as a detuned music box,
+  rendered from
+  `art/sounds/generated/candidates/christmas/music-box/silent-night-detuned.wav`
+  and encoded the same way (SHA-256
+  `2258d96104d6d72c58919cc59336bb811ab801c2b11f05fccb17ccbf23018b0f`).
+
 ## Main menu ambient music
 
 `assets/audio/menu/ambient-loop.ogg` is a project-authored synthesis.

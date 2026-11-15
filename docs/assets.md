@@ -32,9 +32,10 @@ Direction notes and candidate research stay in `art/*/README.md`. The original m
 ## Loading
 
 `crates/assets` declares the game's `bevy_asset_loader` collections. The
-only other crate with asset paths is the `halloween` decorator, which
-declares its own collection of `assets/halloween/` props; it is compiled only
-with the `halloween` feature. Each gameplay feature declares its own path-free
+only other crates with asset paths are the `halloween` and `christmas`
+decorators. Each declares its own collection (`assets/halloween/`, and
+`assets/christmas/` plus `assets/sounds/christmas/`) and is compiled only
+with its feature. Each gameplay feature declares its own path-free
 assets resource; `app/glue` fills it from the collection once loading is
 done. The loading state is `Loading -> Ready | Failed`; a failed load exits
 the app with an error.

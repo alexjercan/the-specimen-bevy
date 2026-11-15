@@ -4,6 +4,7 @@ pub mod audible;
 pub mod devices;
 pub mod facility;
 pub mod fuses;
+pub mod glass;
 pub mod hiding;
 pub mod interaction;
 pub mod monster;
@@ -25,6 +26,7 @@ impl Plugin for GameplayPlugin {
             fuses::FusePlugin,
             hiding::HidingPlugin,
             ambience::AmbiencePlugin,
+            glass::GlassPlugin,
             monster::MonsterPlugin,
             devices::DevicePlugin,
         ));

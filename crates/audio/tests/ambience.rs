@@ -1,7 +1,9 @@
 mod common;
 
 use bevy::{audio::PlaybackMode, prelude::*};
-use game_audio::{AmbienceActive, AmbientEmitter, AmbientEmitters, AudioPaused, Bus, Volumes};
+use game_audio::{
+    AmbienceActive, AmbientEmitter, AmbientEmitters, AmbientLoop, AudioPaused, Bus, Volumes,
+};
 
 use common::{audio_app, clip};
 
@@ -209,4 +211,38 @@ fn ambient_loops_follow_pause_and_activity() {
     assert!(!voices(&mut app)[0].2.paused);
     let source = app.world().resource::<AmbientEmitters>().0[0].source;
     assert_eq!(voices(&mut app)[0].0, source);
+}
+
+#[test]
+fn ambient_loop_components_keep_a_spatial_voice_while_ambience_is_active() {
+    let mut app = ambience_app(&[(1, None, 0.1)]);
+    let globe = app
+        .world_mut()
+        .spawn((
+            Transform::from_xyz(4.0, 1.0, 0.0),
+            AmbientLoop {
+                handle: clip(9),
+                volume: 0.2,
+            },
+        ))
+        .id();
+    app.update();
+    let playing = voices(&mut app);
+    assert_eq!(playing.len(), 2);
+    let (_, handle, settings) = playing.iter().find(|voice| voice.0 == globe).unwrap();
+    assert_eq!(*handle, clip(9));
+    assert!(settings.spatial);
+    assert!(matches!(settings.mode, PlaybackMode::Loop));
+    assert_eq!(settings.volume.to_linear(), 0.2);
+    app.update();
+    assert_eq!(voices(&mut app).len(), 2);
+    app.world_mut().resource_mut::<AmbienceActive>().0 = false;
+    app.update();
+    assert!(voices(&mut app).is_empty());
+    app.world_mut().resource_mut::<AmbienceActive>().0 = true;
+    app.world_mut().entity_mut(globe).remove::<AmbientLoop>();
+    app.update();
+    let playing = voices(&mut app);
+    assert_eq!(playing.len(), 1);
+    assert_ne!(playing[0].0, globe);
 }

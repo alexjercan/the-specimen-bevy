@@ -79,6 +79,7 @@ fn stem(module: Module) -> &'static str {
         Module::PottedPlant => "potted_plant",
         Module::TraceClawMarks => "trace_claw_marks",
         Module::TraceDragMarks => "trace_drag_marks",
+        Module::FloorGlass => "floor_glass",
         Module::FusePanel => "fuse_panel",
         Module::FusePickup => "fuse_pickup",
     }

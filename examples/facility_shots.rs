@@ -39,6 +39,8 @@ const SHOTS: &[Shot] = &[
     Shot::eye("fabrication_drum", [9.5, 1.6, 9.0], [7.0, 0.9, 10.5]),
     Shot::eye("rear_hall_drum", [-10.0, 1.6, 17.3], [-12.8, 0.9, 18.2]),
     Shot::eye("lab_crate", [0.5, 1.6, 0.5], [2.8, 0.7, 2.6]),
+    Shot::eye("west_hall_glass", [-5.0, 1.6, -11.2], [-5.0, 0.0, -9.0]),
+    Shot::eye("rear_hall_glass", [-6.5, 1.6, 17.5], [-9.0, 0.0, 17.5]),
 ];
 
 #[derive(Clone, Copy)]

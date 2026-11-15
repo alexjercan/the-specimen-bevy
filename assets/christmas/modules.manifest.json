@@ -1,0 +1,726 @@
+{
+  "generator": "scripts/generate_christmas.py",
+  "blender": "5.2.2 LTS",
+  "units": "1 unit = 1 meter (scene.unit_settings.scale_length = 1.0)",
+  "axes": "glTF +Y up. The front of each module faces -Z. bevy = (x, z, -y) from Blender",
+  "grid": {
+    "tile_m": 2.5,
+    "wall_height_m": 3.0,
+    "wall_thickness_m": 0.2,
+    "post_m": 0.36,
+    "door_opening_m": [
+      1.2,
+      2.2
+    ],
+    "slab_m": 0.1,
+    "uv_period_m": 2.5
+  },
+  "snaps": {
+    "cell_center": "Origin at the cell center on the floor top (y = 0). Place at (2.5 i, 0, 2.5 k).",
+    "edge_center": "Origin at the middle of a cell edge on the floor top. Length along +-X (2.5 m). The front (conduit, frame stripes) faces -Z. Rotate about Y to face the interior.",
+    "vertex": "Origin at a grid vertex on the floor top.",
+    "door_hinge": "Origin at the hinge edge on the floor plane. The leaf extends along +X. Closed: hinge at the edge center - 0.59 m along the wall, yaw of the doorway.",
+    "wall_mount": "Origin at the back center, on the wall face. The fixture protrudes to -Z. Choose the height at placement.",
+    "floor": "Origin at the bottom center on the floor top. The front faces -Z.",
+    "surface": "Local origin relative to a large prop. Place as a child with a fixed transform.",
+    "floor_line": "Origin at the line center on the floor top (y = 0). x in [-0.5, 0.5], 0.1 m wide along Z, 3 mm high. Bevy scales along X to the run length.",
+    "ceiling_hang": "Origin on the floor (y = 0) under the board center. The board hangs from rods to the ceiling."
+  },
+  "modules": {
+    "candy_cane_fuse": {
+      "file": "candy_cane_fuse.glb",
+      "category": "prop",
+      "snap": "floor",
+      "triangles": 1016,
+      "materials": [
+        "candy_white",
+        "candy_red",
+        "conduit"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.1,
+          0.0,
+          -0.03
+        ],
+        "max": [
+          0.1,
+          0.06,
+          0.03
+        ]
+      },
+      "glb_sha256": "509760885190cf074c7a97fbade3e083449c9ef4cf49319e442829da8ab46324",
+      "glb_bytes": 68088
+    },
+    "peppermint_fuse": {
+      "file": "peppermint_fuse.glb",
+      "category": "prop",
+      "snap": "floor",
+      "triangles": 792,
+      "materials": [
+        "candy_red",
+        "candy_white",
+        "cellophane",
+        "conduit"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.1,
+          0.0,
+          -0.024
+        ],
+        "max": [
+          0.1,
+          0.06,
+          0.024
+        ]
+      },
+      "glb_sha256": "6fc5b38aba3737d5a48632258aa5783625a3884033f9476e30c6eb22c453f31c",
+      "glb_bytes": 56988
+    },
+    "christmas_tree": {
+      "file": "christmas_tree.glb",
+      "category": "decoration",
+      "snap": "floor",
+      "triangles": 4264,
+      "materials": [
+        "paint_red",
+        "gold",
+        "bark",
+        "pine",
+        "pine_dark",
+        "star_glow",
+        "bauble_red",
+        "bauble_gold",
+        "bauble_blue",
+        "bauble_green",
+        "tinsel_gold",
+        "bulb_red",
+        "bulb_green",
+        "bulb_amber",
+        "bulb_blue"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.6347,
+          0.0,
+          -0.6364
+        ],
+        "max": [
+          0.6347,
+          2.09,
+          0.6364
+        ]
+      },
+      "light_anchor_bevy": [
+        0.0,
+        1.98,
+        0.0
+      ],
+      "light_color_linear": [
+        1.0,
+        0.75,
+        0.3
+      ],
+      "glb_sha256": "5b2307b17ad8571a3b7ec27f79055d12fefa8de39546a0539fbd4abeacbd4190",
+      "glb_bytes": 272288
+    },
+    "christmas_tree_small": {
+      "file": "christmas_tree_small.glb",
+      "category": "decoration",
+      "snap": "surface",
+      "triangles": 3112,
+      "materials": [
+        "paint_red",
+        "gold",
+        "bark",
+        "pine",
+        "pine_dark",
+        "star_glow",
+        "bauble_red",
+        "bauble_gold",
+        "bauble_blue",
+        "bauble_green",
+        "tinsel_gold",
+        "bulb_red",
+        "bulb_green",
+        "bulb_amber",
+        "bulb_blue"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.1798,
+          0.0,
+          -0.1804
+        ],
+        "max": [
+          0.1798,
+          0.5852,
+          0.1736
+        ]
+      },
+      "light_anchor_bevy": [
+        0.0,
+        0.5544,
+        0.0
+      ],
+      "light_color_linear": [
+        1.0,
+        0.75,
+        0.3
+      ],
+      "glb_sha256": "f037e38aa6b1063f03b4973d64bd4943e53bfcb8cd053829fecf9182243c66b2",
+      "glb_bytes": 203452
+    },
+    "present_small": {
+      "file": "present_small.glb",
+      "category": "decoration",
+      "snap": "floor",
+      "triangles": 484,
+      "materials": [
+        "paper_red",
+        "ribbon_gold"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.133,
+          0.0,
+          -0.133
+        ],
+        "max": [
+          0.133,
+          0.2605,
+          0.133
+        ]
+      },
+      "glb_sha256": "4f0f74fa24febb9413f2027c80474f248e4f728192c055277bdb1289fd8ad7da",
+      "glb_bytes": 32680
+    },
+    "present_tall": {
+      "file": "present_tall.glb",
+      "category": "decoration",
+      "snap": "floor",
+      "triangles": 484,
+      "materials": [
+        "paper_green",
+        "ribbon_red"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.143,
+          0.0,
+          -0.123
+        ],
+        "max": [
+          0.143,
+          0.5287,
+          0.123
+        ]
+      },
+      "glb_sha256": "d9c59679e094921ae679178a6f464a13b91253f63ed09b16baf545359b31009b",
+      "glb_bytes": 32684
+    },
+    "present_stack": {
+      "file": "present_stack.glb",
+      "category": "decoration",
+      "snap": "floor",
+      "triangles": 620,
+      "materials": [
+        "paper_red",
+        "ribbon_gold",
+        "paper_green",
+        "ribbon_white",
+        "paper_gold",
+        "ribbon_red"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.263,
+          0.0,
+          -0.213
+        ],
+        "max": [
+          0.263,
+          0.7483,
+          0.213
+        ]
+      },
+      "glb_sha256": "cd8d81bedb5cb749c266e7b6a52c544d5bb8009915f43eebe4f896da0cdcda8f",
+      "glb_bytes": 52464
+    },
+    "present_open": {
+      "file": "present_open.glb",
+      "category": "decoration",
+      "snap": "floor",
+      "triangles": 688,
+      "materials": [
+        "paper_white",
+        "void",
+        "ribbon_red"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.327,
+          0.0,
+          -0.2771
+        ],
+        "max": [
+          0.4257,
+          0.459,
+          0.2993
+        ]
+      },
+      "glb_sha256": "58954b463edc1c7e724b3926c162385628dae659b4dddf039ef0bc517387a41e",
+      "glb_bytes": 56468
+    },
+    "snow_globe": {
+      "file": "snow_globe.glb",
+      "category": "decoration",
+      "snap": "surface",
+      "triangles": 1256,
+      "materials": [
+        "wood_dark",
+        "gold",
+        "globe_glass",
+        "snow",
+        "concrete",
+        "steel_dark",
+        "window_glow",
+        "pine"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.085,
+          0.0,
+          -0.085
+        ],
+        "max": [
+          0.085,
+          0.1845,
+          0.085
+        ]
+      },
+      "glb_sha256": "0a85f6e8f0bc834a89da0abd5c7070c777959487571918da9cf56fe64d497818",
+      "glb_bytes": 80648
+    },
+    "bauble_set": {
+      "file": "bauble_set.glb",
+      "category": "decoration",
+      "snap": "surface",
+      "triangles": 956,
+      "materials": [
+        "silver",
+        "bauble_red",
+        "gold",
+        "bauble_gold",
+        "bauble_blue"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.16,
+          0.0,
+          -0.16
+        ],
+        "max": [
+          0.16,
+          0.124,
+          0.16
+        ]
+      },
+      "glb_sha256": "d44049a7e4958beae5016680503fca96098bca073c4eb732175fe0b981a7f8ac",
+      "glb_bytes": 50432
+    },
+    "bauble_hanging": {
+      "file": "bauble_hanging.glb",
+      "category": "decoration",
+      "snap": "wall_mount",
+      "triangles": 420,
+      "materials": [
+        "steel_dark",
+        "ribbon_gold",
+        "bauble_red",
+        "gold"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.0585,
+          -0.321,
+          -0.14
+        ],
+        "max": [
+          0.0585,
+          0.0,
+          -0.02
+        ]
+      },
+      "glb_sha256": "ddfc22ccd5e9230e65e5a9b7089845973b4007b097c1f0d1e911577be5ad196c",
+      "glb_bytes": 26632
+    },
+    "bauble_shattered": {
+      "file": "bauble_shattered.glb",
+      "category": "decoration",
+      "snap": "floor",
+      "triangles": 268,
+      "materials": [
+        "bauble_shard",
+        "gold"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.1804,
+          0.0,
+          -0.2712
+        ],
+        "max": [
+          0.2635,
+          0.0877,
+          0.1747
+        ]
+      },
+      "glb_sha256": "ed45637e8518363982f9cac16cbe1e8e3c3de6a15f6e2cec6976823548d82033",
+      "glb_bytes": 23956
+    },
+    "tinsel_swag": {
+      "file": "tinsel_swag.glb",
+      "category": "decoration",
+      "snap": "wall_mount",
+      "triangles": 3552,
+      "materials": [
+        "tinsel_silver",
+        "steel_dark"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -1.0342,
+          -0.3192,
+          -0.0862
+        ],
+        "max": [
+          1.0332,
+          0.0382,
+          0.0
+        ]
+      },
+      "glb_sha256": "5ab4be39d47e305000d66919403d22ff75a6acf0e4ab2c631615946ad49cc641",
+      "glb_bytes": 384388
+    },
+    "sign_tinsel": {
+      "file": "sign_tinsel.glb",
+      "category": "decoration",
+      "snap": "wall_mount",
+      "triangles": 5400,
+      "materials": [
+        "tinsel_gold"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.6548,
+          -0.1466,
+          -0.077
+        ],
+        "max": [
+          0.6553,
+          0.1469,
+          -0.023
+        ]
+      },
+      "glb_sha256": "a6e6f02659bde4fe412a4b3ce2503cfef4889a71c81dfee2ed42f70f5f30c13d",
+      "glb_bytes": 557932
+    },
+    "string_lights": {
+      "file": "string_lights.glb",
+      "category": "decoration",
+      "snap": "wall_mount",
+      "triangles": 2152,
+      "materials": [
+        "cable",
+        "bulb_red",
+        "bulb_green",
+        "bulb_amber",
+        "bulb_blue",
+        "steel_dark"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -1.006,
+          -0.2172,
+          -0.042
+        ],
+        "max": [
+          1.006,
+          0.006,
+          0.0
+        ]
+      },
+      "glb_sha256": "df090103f3743cad81e7207b2f0d0bae4a7cb219c6bd771c9c695ba820070ecf",
+      "glb_bytes": 126204
+    },
+    "wreath": {
+      "file": "wreath.glb",
+      "category": "decoration",
+      "snap": "wall_mount",
+      "triangles": 1796,
+      "materials": [
+        "pine",
+        "pine_dark",
+        "berry",
+        "ribbon_red",
+        "steel_dark"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.2471,
+          -0.2571,
+          -0.1954
+        ],
+        "max": [
+          0.2692,
+          0.2477,
+          0.0
+        ]
+      },
+      "glb_sha256": "48539f213bcf67ac73781fe2a7c9e32340da3aee2efa5a2ec59a5ee798b44ac2",
+      "glb_bytes": 169672
+    },
+    "stocking": {
+      "file": "stocking.glb",
+      "category": "decoration",
+      "snap": "wall_mount",
+      "triangles": 744,
+      "materials": [
+        "felt_red",
+        "fur_white",
+        "felt_green",
+        "paper_white",
+        "label_ink"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.09,
+          -0.52,
+          -0.113
+        ],
+        "max": [
+          0.175,
+          0.06,
+          0.0
+        ]
+      },
+      "glb_sha256": "591ad6328e7beba79469856d84394e7860d6eaabab5ea5f7c97d8bb57b1787d1",
+      "glb_bytes": 81852
+    },
+    "mistletoe": {
+      "file": "mistletoe.glb",
+      "category": "decoration",
+      "snap": "wall_mount",
+      "triangles": 1968,
+      "materials": [
+        "steel_dark",
+        "ribbon_red",
+        "pine_dark",
+        "pine",
+        "berry_white"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.1074,
+          -0.2296,
+          -0.1539
+        ],
+        "max": [
+          0.1111,
+          0.006,
+          0.0
+        ]
+      },
+      "glb_sha256": "a0d25edcc688d8d795a690988c062b24f672cfdfcde16a84ecba8a26049544b7",
+      "glb_bytes": 120860
+    },
+    "gingerbread_man": {
+      "file": "gingerbread_man.glb",
+      "category": "decoration",
+      "snap": "surface",
+      "triangles": 856,
+      "materials": [
+        "gingerbread",
+        "icing",
+        "berry",
+        "felt_green"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.0805,
+          0.0,
+          -0.098
+        ],
+        "max": [
+          0.0805,
+          0.0173,
+          0.0963
+        ]
+      },
+      "glb_sha256": "0038e03bb6152a84b85f7bf85a5c3ad8006e6bcd28018d1b148b5f5f8b5301fd",
+      "glb_bytes": 62040
+    },
+    "candy_cane": {
+      "file": "candy_cane.glb",
+      "category": "decoration",
+      "snap": "surface",
+      "triangles": 1504,
+      "materials": [
+        "candy_white",
+        "candy_red"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.014,
+          0.0,
+          -0.244
+        ],
+        "max": [
+          0.1139,
+          0.028,
+          0.18
+        ]
+      },
+      "glb_sha256": "3b2a1dcc36c7bdec282d3ed6f4a79950b378e873a645d34d5d883113076f8817",
+      "glb_bytes": 85876
+    },
+    "advent_wreath": {
+      "file": "advent_wreath.glb",
+      "category": "decoration",
+      "snap": "surface",
+      "triangles": 1240,
+      "materials": [
+        "pine",
+        "pine_dark",
+        "berry",
+        "wax_red",
+        "wick",
+        "flame"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.2157,
+          0.002,
+          -0.21
+        ],
+        "max": [
+          0.2137,
+          0.3,
+          0.2198
+        ]
+      },
+      "light_anchor_bevy": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "light_color_linear": [
+        1.0,
+        0.65,
+        0.15
+      ],
+      "glb_sha256": "3904991385197f4eeb9204cf855bfa000f8a0c03d60ee34e969a6388eb31b227",
+      "glb_bytes": 136736
+    },
+    "santa_hat": {
+      "file": "santa_hat.glb",
+      "category": "decoration",
+      "snap": "surface",
+      "triangles": 1132,
+      "materials": [
+        "fur_white",
+        "felt_red"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.122,
+          0.002,
+          -0.1268
+        ],
+        "max": [
+          0.2054,
+          0.2622,
+          0.1234
+        ]
+      },
+      "glb_sha256": "282d7539c48f73dc2396af72742e994c32cd4a80f1ac1a734aa1bf6a39eb5b0b",
+      "glb_bytes": 51032
+    },
+    "hand_bell": {
+      "file": "hand_bell.glb",
+      "category": "decoration",
+      "snap": "surface",
+      "triangles": 620,
+      "materials": [
+        "gold",
+        "wood_dark",
+        "steel_dark"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.06,
+          0.0,
+          -0.06
+        ],
+        "max": [
+          0.06,
+          0.255,
+          0.06
+        ]
+      },
+      "glb_sha256": "5707d2076149229131475d0627097685f124efc40c107a2e9ee7bbc3143985ca",
+      "glb_bytes": 33716
+    },
+    "sleigh_bells": {
+      "file": "sleigh_bells.glb",
+      "category": "decoration",
+      "snap": "wall_mount",
+      "triangles": 1368,
+      "materials": [
+        "leather",
+        "gold",
+        "steel_dark"
+      ],
+      "textured": false,
+      "bounds_bevy": {
+        "min": [
+          -0.407,
+          -0.026,
+          -0.072
+        ],
+        "max": [
+          0.407,
+          0.026,
+          0.0
+        ]
+      },
+      "glb_sha256": "51744f405e1f6c3419a37859cd1e2064b4ab6074addebff617a626ff4542f7a5",
+      "glb_bytes": 75512
+    }
+  }
+}

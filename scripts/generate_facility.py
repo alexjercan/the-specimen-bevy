@@ -3,6 +3,7 @@ import hashlib
 import json
 import math
 import pathlib
+import random
 import sys
 
 import bmesh
@@ -1123,6 +1124,37 @@ def trace_drag_marks(palette):
     return b.build()
 
 
+def glass_shard(b, points, thickness, mat):
+    lo = [b.bm.verts.new((x, y, z)) for x, y, z in points]
+    hi = [b.bm.verts.new((x, y, z + thickness)) for x, y, z in points]
+    b.bm.faces.new(lo[::-1])
+    b.bm.faces.new(hi)
+    for i in range(3):
+        j = (i + 1) % 3
+        b.bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
+    b._finish(lo + hi, mat, 0.0)
+
+
+def floor_glass(palette):
+    b = Builder("floor_glass", palette)
+    rng = random.Random(11)
+    for k in range(26):
+        a = rng.uniform(0.0, 2.0 * math.pi)
+        d = 0.42 * math.sqrt(rng.uniform(0.0, 1.0))
+        cx, cy = d * math.cos(a), 0.75 * d * math.sin(a)
+        size = rng.uniform(0.05, 0.13) if k < 7 else rng.uniform(0.015, 0.045)
+        spin = rng.uniform(0.0, 2.0 * math.pi)
+        lift = rng.uniform(0.0, 0.012) if k < 7 else 0.0
+        points = []
+        for i, step in enumerate((0.0, rng.uniform(1.6, 2.4), rng.uniform(3.8, 4.6))):
+            r = size * rng.uniform(0.55, 1.0)
+            points.append((cx + r * math.cos(spin + step), cy + r * math.sin(spin + step), lift if i == 0 else 0.0))
+        glass_shard(b, points, 0.003, "glass_lab" if k < 7 else "glass_edge")
+    b.cylinder((0.1, -0.06, 0.0), (0.1, -0.06, 0.012), 0.05, "glass_edge", segments=14)
+    b.cylinder((-0.16, 0.08, 0.013), (-0.04, 0.11, 0.013), 0.013, "glass_edge", segments=10)
+    return b.build()
+
+
 class Scene:
     def __init__(self, scene):
         self.scene = scene
@@ -1343,6 +1375,7 @@ KIT = {
     "drum_spilled": ("prop", "floor", None, None),
     "trace_claw_marks": ("decoration", "wall_mount", None, None),
     "trace_drag_marks": ("decoration", "floor", None, {"walkable": True}),
+    "floor_glass": ("decoration", "floor", None, {"walkable": True}),
 }
 
 SNAPS = {
@@ -1414,6 +1447,7 @@ def build_modules(palette, names):
         "drum_spilled": lambda: drum_spilled(palette),
         "trace_claw_marks": lambda: trace_claw_marks(palette),
         "trace_drag_marks": lambda: trace_drag_marks(palette),
+        "floor_glass": lambda: floor_glass(palette),
     }
     for label_name, (text, plate_mat, chip_mat) in SIGN_LABELS.items():
         makers[label_name] = (lambda n, t, p, c: lambda: sign_label(palette, n, t, p, c))(label_name, text, plate_mat, chip_mat)
