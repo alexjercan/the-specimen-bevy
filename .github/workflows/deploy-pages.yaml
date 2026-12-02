@@ -10,6 +10,7 @@ on:
         options:
           - normal
           - halloween
+          - christmas
 permissions:
   contents: read
 concurrency:
@@ -25,8 +26,8 @@ jobs:
       - name: Build game for the web
         shell: bash
         run: |
-          if [[ "${{ inputs.flavor }}" == halloween ]]; then
-            nix develop --command trunk build --release --features halloween
+          if [[ "${{ inputs.flavor }}" != normal ]]; then
+            nix develop --command trunk build --release --features "${{ inputs.flavor }}"
           else
             nix develop --command trunk build --release
           fi

@@ -5,7 +5,16 @@ It adds clippy, clippy and test runs with `--features debug,halloween` and
 with `--features debug,christmas`, and the rendered e2e scenarios under
 `xvfb-run`.
 
-The rendered step sets `VK_ICD_FILENAMES` to `$BEVY_SOFTWARE_VK_ICD` when
+Both test modes run inside `scripts/test-environment.sh`. It uses a private
+Xvfb display, clears the desktop display variables, and routes ALSA playback
+to a null device. PulseAudio cannot connect to the desktop server. Tests still
+exercise audio playback, but no sound reaches the speakers.
+
+For a focused test, use:
+`nix develop --command bash scripts/test-environment.sh cargo test --locked --test e2e -- --credits`.
+Direct `cargo test` does not apply this isolation.
+
+The wrapper sets `VK_ICD_FILENAMES` to `$BEVY_SOFTWARE_VK_ICD` when
 the caller did not set it. The dev shell (`flake.nix`) exports that path to
 the Mesa lavapipe driver, so the rendered e2e runs on a machine or CI runner
 without a Vulkan driver. A caller that sets `VK_ICD_FILENAMES` keeps its own
@@ -37,7 +46,7 @@ time. Run `cargo check --locked --features steam` by hand before a release.
   check, and `-- --record` runs the record run only.
 - Stdio sessions and the record run are local only. Neither `tests.sh` nor
   CI runs `--record`. Run it with:
-  `BEVY_ASSET_ROOT=$PWD nix develop --command bash -c 'VK_ICD_FILENAMES="$BEVY_SOFTWARE_VK_ICD" xvfb-run -a cargo test --locked --test e2e -- --record'`.
+  `nix develop --command fish -c 'env BEVY_ASSET_ROOT=$PWD bash scripts/test-environment.sh cargo test --locked --test e2e -- --record'`.
   The in-process stdio tests and the `tests/cli.rs` flag tests stay in the
   normal test run.
 - Examples under `examples/` are screenshot and manual playtest tools. They

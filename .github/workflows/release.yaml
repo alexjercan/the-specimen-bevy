@@ -12,6 +12,7 @@ on:
         options:
           - normal
           - halloween
+          - christmas
 permissions:
   contents: read
 concurrency:
@@ -20,7 +21,7 @@ concurrency:
 env:
   RELEASE_TAG: ${{ github.ref_name }}
   RELEASE_FLAVOR: ${{ inputs.flavor || 'normal' }}
-  FLAVOR_SUFFIX: ${{ (inputs.flavor == 'halloween' && '-halloween') || '' }}
+  FLAVOR_SUFFIX: ${{ (inputs.flavor == 'halloween' && '-halloween') || (inputs.flavor == 'christmas' && '-christmas') || '' }}
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -35,8 +36,9 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "tag must have the form vX.Y.Z" >&2; exit 1; }
-          if [[ "$RELEASE_FLAVOR" == halloween ]]; then
-            gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null || { echo "Publish the normal release before adding Halloween builds" >&2; exit 1; }
+          [[ "$RELEASE_FLAVOR" =~ ^(normal|halloween|christmas)$ ]] || { echo "Invalid flavor" >&2; exit 1; }
+          if [[ "$RELEASE_FLAVOR" != normal ]]; then
+            gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null || { echo "Publish the normal release before adding seasonal builds" >&2; exit 1; }
           fi
           test "$(git rev-parse HEAD)" = "$(git rev-list -n 1 "refs/tags/$RELEASE_TAG")"
   linux:
@@ -54,8 +56,8 @@ jobs:
       - name: Build release
         shell: bash
         run: |
-          if [[ "$RELEASE_FLAVOR" == halloween ]]; then
-            cargo build --locked --release -p the-specimen-bevy --features halloween
+          if [[ "$RELEASE_FLAVOR" != normal ]]; then
+            cargo build --locked --release -p the-specimen-bevy --features "$RELEASE_FLAVOR"
           else
             cargo build --locked --release -p the-specimen-bevy
           fi
@@ -82,8 +84,8 @@ jobs:
       - name: Build HTML5 game
         shell: bash
         run: |
-          if [[ "$RELEASE_FLAVOR" == halloween ]]; then
-            nix develop --command trunk build --release --features halloween
+          if [[ "$RELEASE_FLAVOR" != normal ]]; then
+            nix develop --command trunk build --release --features "$RELEASE_FLAVOR"
           else
             nix develop --command trunk build --release
           fi
@@ -109,8 +111,8 @@ jobs:
       - name: Build release
         shell: pwsh
         run: |
-          if ($env:RELEASE_FLAVOR -eq 'halloween') {
-            cargo build --locked --release -p the-specimen-bevy --features halloween
+          if ($env:RELEASE_FLAVOR -ne 'normal') {
+            cargo build --locked --release -p the-specimen-bevy --features $env:RELEASE_FLAVOR
           } else {
             cargo build --locked --release -p the-specimen-bevy
           }
@@ -184,7 +186,7 @@ jobs:
             case "$platform" in linux-x86_64) extension=tar.gz ;; *) extension=zip ;; esac
             archives+=("downloads/the-specimen-bevy-${platform}${FLAVOR_SUFFIX}/the-specimen-bevy-${RELEASE_TAG}-${platform}${FLAVOR_SUFFIX}.${extension}")
           done
-          if [[ "$RELEASE_FLAVOR" == halloween ]]; then
+          if [[ "$RELEASE_FLAVOR" != normal ]]; then
             gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' > existing-assets.txt
             for archive in "${archives[@]}"; do
               if grep -Fxq "${archive##*/}" existing-assets.txt; then

@@ -22,4 +22,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: cachix/install-nix-action@v31
       - name: Run the rendered e2e scenarios under Xvfb
-        run: nix develop --command bash -c 'VK_ICD_FILENAMES="$BEVY_SOFTWARE_VK_ICD" xvfb-run -a cargo test --locked --test e2e -- --rendered'
+        run: nix develop --command bash scripts/test-environment.sh cargo test --locked --test e2e -- --rendered

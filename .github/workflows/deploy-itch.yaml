@@ -11,6 +11,8 @@ on:
           - normal
           - halloween
           - both
+          - christmas
+          - all
 permissions:
   contents: read
 concurrency:
@@ -46,10 +48,12 @@ jobs:
           set -euo pipefail
           test "$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false || { echo "GitHub Release $RELEASE_TAG is still a draft" >&2; exit 1; }
           mkdir -p downloads
-          for flavor in normal halloween; do
-            if [[ "$RELEASE_FLAVORS" != both && "$RELEASE_FLAVORS" != "$flavor" ]]; then continue; fi
+          for flavor in normal halloween christmas; do
+            if [[ "$RELEASE_FLAVORS" != all && "$RELEASE_FLAVORS" != "$flavor" ]]; then
+              if [[ "$RELEASE_FLAVORS" != both || "$flavor" == christmas ]]; then continue; fi
+            fi
             suffix=""
-            if [[ "$flavor" == halloween ]]; then suffix="-halloween"; fi
+            if [[ "$flavor" != normal ]]; then suffix="-$flavor"; fi
             for platform in linux-x86_64 windows-x86_64 html5; do
               case "$platform" in linux-x86_64) extension=tar.gz ;; *) extension=zip ;; esac
               archive="the-specimen-bevy-${RELEASE_TAG}-${platform}${suffix}.${extension}"
@@ -62,10 +66,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for flavor in normal halloween; do
-            if [[ "$RELEASE_FLAVORS" != both && "$RELEASE_FLAVORS" != "$flavor" ]]; then continue; fi
+          for flavor in normal halloween christmas; do
+            if [[ "$RELEASE_FLAVORS" != all && "$RELEASE_FLAVORS" != "$flavor" ]]; then
+              if [[ "$RELEASE_FLAVORS" != both || "$flavor" == christmas ]]; then continue; fi
+            fi
             suffix=""
-            if [[ "$flavor" == halloween ]]; then suffix="-halloween"; fi
+            if [[ "$flavor" != normal ]]; then suffix="-$flavor"; fi
             root="itch-upload/$flavor"
             mkdir -p "$root/linux" "$root/windows" "$root/html5"
             tar -xzf "downloads/$flavor/linux-x86_64/the-specimen-bevy-${RELEASE_TAG}-linux-x86_64${suffix}.tar.gz" -C "$root/linux"
@@ -106,10 +112,12 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$BUTLER_API_KEY" || { echo "BUTLER_API_KEY is not configured" >&2; exit 1; }
-          for flavor in normal halloween; do
-            if [[ "$RELEASE_FLAVORS" != both && "$RELEASE_FLAVORS" != "$flavor" ]]; then continue; fi
+          for flavor in normal halloween christmas; do
+            if [[ "$RELEASE_FLAVORS" != all && "$RELEASE_FLAVORS" != "$flavor" ]]; then
+              if [[ "$RELEASE_FLAVORS" != both || "$flavor" == christmas ]]; then continue; fi
+            fi
             suffix=""
-            if [[ "$flavor" == halloween ]]; then suffix="-halloween"; fi
+            if [[ "$flavor" != normal ]]; then suffix="-$flavor"; fi
             for platform in html5 windows linux; do
               butler push "itch-upload/$flavor/$platform" "${ITCH_TARGET}:$platform$suffix" --userversion "${RELEASE_TAG#v}$suffix"
             done

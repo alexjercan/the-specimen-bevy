@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-02
+
 ### Broken glass
 
 - Add broken glass on the floor in the west hall, east hall, west wing and rear hall. Stepping on it plays a glass crunch. It plays once per step on; walk at least 1.2 m away and it can crunch again. The monster does not react to it. The `floor_glass` model is a new generated facility module.
@@ -125,7 +127,8 @@ First playable release of The Specimen.
 - Manual workflows deploy the browser game to GitHub Pages and reuse tagged release artifacts for the itch.io HTML5, Windows, and Linux channels.
 - Debug inspector shows grouped entities and lets testers edit the player's fuse inventory.
 
-[Unreleased]: https://github.com/alexjercan/the-specimen-bevy/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/alexjercan/the-specimen-bevy/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/alexjercan/the-specimen-bevy/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/alexjercan/the-specimen-bevy/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/alexjercan/the-specimen-bevy/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/alexjercan/the-specimen-bevy/compare/v0.3.0...v0.3.1

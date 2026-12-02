@@ -2,6 +2,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+if [[ "${1:-}" != --isolated ]]; then
+  exec bash scripts/test-environment.sh bash ./tests.sh --isolated "$@"
+fi
+shift
+
 mode="${1:---full}"
 case "$mode" in
   --smoke|--full) ;;
@@ -23,6 +28,6 @@ if [[ "$mode" == --full ]]; then
   cargo test --workspace --locked --features debug,halloween
   cargo clippy --workspace --all-targets --locked --features debug,christmas -- -D warnings
   cargo test --workspace --locked --features debug,christmas
-  VK_ICD_FILENAMES="${VK_ICD_FILENAMES:-${BEVY_SOFTWARE_VK_ICD:-}}" xvfb-run -a cargo test --locked --test e2e -- --rendered
-  VK_ICD_FILENAMES="${VK_ICD_FILENAMES:-${BEVY_SOFTWARE_VK_ICD:-}}" xvfb-run -a cargo test --locked --test e2e -- --credits
+  cargo test --locked --test e2e -- --rendered
+  cargo test --locked --test e2e -- --credits
 fi

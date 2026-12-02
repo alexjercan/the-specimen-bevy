@@ -141,9 +141,15 @@ the tag:
 3. Run `grep -rn 'TODO:' crates src` and resolve or accept each hit.
 4. Run `nix develop --command ./tests.sh --full` and
    `nix develop --command cargo check --locked --features steam`.
-5. Commit, tag `vX.Y.Z` on that commit and push the tag. A Halloween build
-   runs the workflow by hand with `flavor: halloween` after the normal
-   release exists.
+5. Commit and push, then wait for CI. Tag `vX.Y.Z` on that commit and push
+   the tag to publish normal builds. After the normal release exists, run
+   the release workflow on the same tag with `flavor: halloween` and then
+   `flavor: christmas`. Wait for each run before starting the next.
+6. Run `deploy-itch` on the tag with `flavors: all` for all three variants.
+   `both` still means normal and Halloween only. Approve `itch-production`
+   in GitHub Actions when requested. Each seasonal channel has its own suffix.
+7. Run `deploy-pages` on the tag with the desired `flavor` (`normal`,
+   `halloween`, or `christmas`) and verify the deployment.
 
 ## Scripts
 
