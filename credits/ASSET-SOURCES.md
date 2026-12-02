@@ -79,7 +79,9 @@ project-authored generator output under `art/visuals/generated/christmas/`.
 Blender. `scripts/promote-christmas-modules.sh` checks and copies the files.
 The manifest records each GLB hash. All materials are plain colored
 Principled BSDF shaders with no embedded textures. Only the `christmas`
-feature loads them.
+feature loads them. The gingerbread body is a single boolean-unioned mesh,
+and the opened-present lid uses a non-overlapping ribbon cross separated
+from both lid faces to prevent z-fighting.
 
 ## Broken glass crunch
 

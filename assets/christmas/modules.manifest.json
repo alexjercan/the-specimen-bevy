@@ -259,7 +259,7 @@
       "file": "present_open.glb",
       "category": "decoration",
       "snap": "floor",
-      "triangles": 688,
+      "triangles": 708,
       "materials": [
         "paper_white",
         "void",
@@ -278,8 +278,8 @@
           0.2993
         ]
       },
-      "glb_sha256": "58954b463edc1c7e724b3926c162385628dae659b4dddf039ef0bc517387a41e",
-      "glb_bytes": 56468
+      "glb_sha256": "9c85f543a9722e644c806169574e0be6ef06b848426772e7bbe0d0135d66a3e0",
+      "glb_bytes": 57740
     },
     "snow_globe": {
       "file": "snow_globe.glb",
@@ -558,7 +558,7 @@
       "file": "gingerbread_man.glb",
       "category": "decoration",
       "snap": "surface",
-      "triangles": 856,
+      "triangles": 938,
       "materials": [
         "gingerbread",
         "icing",
@@ -578,8 +578,8 @@
           0.0963
         ]
       },
-      "glb_sha256": "0038e03bb6152a84b85f7bf85a5c3ad8006e6bcd28018d1b148b5f5f8b5301fd",
-      "glb_bytes": 62040
+      "glb_sha256": "913423e1372e89dbb6bcf3e20463db3f88819d1ed1acf8970f7d4094c0016a96",
+      "glb_bytes": 63640
     },
     "candy_cane": {
       "file": "candy_cane.glb",

@@ -13,6 +13,7 @@
 - Add the `christmas` Cargo feature. Potted plants become small lit Christmas trees, and facility and main menu props get presents, snow globes, advent wreaths, bauble bowls, gingerbread, bells, stockings, a wreath, tinsel, string lights and mistletoe. A tall lit tree stands in the main menu scene. Fuses alternate between a candy cane and a peppermint model with the same blade terminals. The monster wears a Santa hat. Gameplay, collision and monster behavior are unchanged.
 - In Christmas builds, the main menu plays a Silent Night music box. Snow globes loop it quietly in the level. Bells ring now and then while the player is near them. Shattered baubles in the halls crunch like the broken glass.
 - Add `christmas_gallery`, an orbiting gallery of the Christmas models and the candidate sounds.
+- Remove overlapping gingerbread body surfaces and opened-present lid ribbons that caused z-fighting.
 - Add `game_audio::AmbientLoop`, a component that keeps a looping spatial voice on its entity while ambience is active.
 
 ### Tooling

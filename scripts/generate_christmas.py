@@ -472,6 +472,24 @@ def bow(b, top, size, mat):
     sphere(b, (x, y, z + size * 0.2), size * 0.2, mat, u=8, v=6)
 
 
+def crossed_ribbon(b, w, d, rw, bottom, top, mat):
+    x, y, r = w / 2, d / 2, rw / 2
+    outline = [(-r, -y), (r, -y), (r, -r), (x, -r), (x, r), (r, r),
+               (r, y), (-r, y), (-r, r), (-x, r), (-x, -r), (-r, -r)]
+    lower = [b.bm.verts.new((vx, vy, bottom)) for vx, vy in outline]
+    upper = [b.bm.verts.new((vx, vy, top)) for vx, vy in outline]
+    caps = ((2, 5, 8, 11), (0, 1, 2, 11), (2, 3, 4, 5), (5, 6, 7, 8), (8, 9, 10, 11))
+    faces = []
+    for indices in caps:
+        faces.append(b.bm.faces.new([upper[i] for i in indices]))
+        faces.append(b.bm.faces.new([lower[i] for i in indices[::-1]]))
+    for i in range(len(outline)):
+        j = (i + 1) % len(outline)
+        faces.append(b.bm.faces.new((lower[i], lower[j], upper[j], upper[i])))
+    for face in faces:
+        face.material_index = b.slot(mat)
+
+
 def present_box(b, w, d, h, paper, ribbon, bow_size=None, z=0.0, ribbon_w=None):
     rw = ribbon_w or min(w, d) * 0.14
     b.box((-w / 2, -d / 2, z), (w / 2, d / 2, z + h), paper, bevel=0.004)
@@ -523,8 +541,7 @@ def present_open(palette):
     def build_lid():
         lw, ld, lh = w + 0.02, d + 0.02, 0.06
         b.box((-lw / 2, -ld / 2, 0), (lw / 2, ld / 2, lh), "paper_white", bevel=0.003)
-        b.box((-0.022, -ld / 2 - 0.003, 0), (0.022, ld / 2 + 0.003, lh + 0.003), "ribbon_red")
-        b.box((-lw / 2 - 0.003, -0.022, 0), (lw / 2 + 0.003, 0.022, lh + 0.003), "ribbon_red")
+        crossed_ribbon(b, lw + 0.006, ld + 0.006, 0.044, -0.003, lh + 0.003, "ribbon_red")
         bow(b, (0, 0, lh + 0.003), 0.07, "ribbon_red")
 
     before = set(b.bm.verts)
@@ -744,12 +761,39 @@ def gingerbread_man(palette):
     b = Builder("gingerbread_man", palette)
     h = 0.012
     z = h / 2
-    disc(b, (0, 0.065, z), 0.033, 0.033, h, "gingerbread")
-    disc(b, (0, 0.0, z), 0.036, 0.045, h, "gingerbread")
-    for s in (-1.0, 1.0):
-        disc(b, (s * 0.05, 0.015, z), 0.032, 0.015, h, "gingerbread", angle=s * 0.35)
-    disc(b, (-0.022, -0.06, z), 0.016, 0.038, h, "gingerbread", angle=-0.3)
-    disc(b, (0.02, -0.045, z), 0.016, 0.022, h, "gingerbread", angle=0.3)
+    parts = (
+        ((0, 0.065, z), 0.033, 0.033, 0.0),
+        ((0, 0.0, z), 0.036, 0.045, 0.0),
+        ((-0.05, 0.015, z), 0.032, 0.015, -0.35),
+        ((0.05, 0.015, z), 0.032, 0.015, 0.35),
+        ((-0.022, -0.06, z), 0.016, 0.038, -0.3),
+        ((0.02, -0.045, z), 0.016, 0.022, 0.3),
+    )
+    body = None
+    for center, rx, ry, angle in parts:
+        part = Builder("cookie_part", palette)
+        disc(part, center, rx, ry, h, "gingerbread", angle=angle)
+        obj = bpy.data.objects.new("cookie_part", part.build())
+        bpy.context.scene.collection.objects.link(obj)
+        if body is None:
+            body = obj
+            continue
+        modifier = body.modifiers.new("Join cookie silhouette", "BOOLEAN")
+        modifier.operation = "UNION"
+        modifier.solver = "MANIFOLD"
+        modifier.object = obj
+        bpy.context.view_layer.objects.active = body
+        bpy.ops.object.modifier_apply(modifier=modifier.name)
+        mesh = obj.data
+        bpy.data.objects.remove(obj, do_unlink=True)
+        bpy.data.meshes.remove(mesh)
+    b.slot("gingerbread")
+    b.bm.from_mesh(body.data)
+    bmesh.ops.dissolve_limit(b.bm, angle_limit=0.0001, verts=b.bm.verts[:], edges=b.bm.edges[:])
+    assert all(edge.is_manifold for edge in b.bm.edges), "cookie body must be watertight"
+    mesh = body.data
+    bpy.data.objects.remove(body, do_unlink=True)
+    bpy.data.meshes.remove(mesh)
     top = h + 0.002
     for x in (-0.012, 0.012):
         sphere(b, (x, 0.072, top), 0.004, "icing", scale=(1, 1, 0.5), u=6, v=4)
